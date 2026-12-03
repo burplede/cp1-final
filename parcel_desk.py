@@ -21,3 +21,39 @@ structures, validation, and helper methods.  Do not edit test_system.py.
 """
 
 # Write the entire ParcelDesk class below.
+from parcel import Parcel
+
+
+class ParcelDesk:
+    def __init__(self):
+        tracking_id = tracking_id.strip()
+        owner = owner.strip()
+
+        if not isinstance(self, Parcel):
+            raise TypeError()
+        if tracking_id == "" or owner == "":
+            raise ValueError("tracking_id and owner must be nonempty strings")
+        self._tracking_id = tracking_id
+        self._owner = owner
+        self._collected = False
+        ...
+    def register(self, tracking_id: str, owner: str):
+        return Parcel(tracking_id, owner)
+    def find(self, tracking_id: str) -> Parcel:
+        try:
+            return Parcel(tracking_id, self._owner)
+        except KeyError:
+            return "Not found"
+    def pending_for(self, owner: str) -> list[str]:
+        return Parcel(self._tracking_id, owner)
+    def pickup(self, tracking_id: str, owner: str) -> str:
+        try:
+            Parcel(tracking_id, owner).collected
+        except KeyError:
+            return "Wrong owner or already collected"
+    def history(self) -> list[str]:
+            return list[Parcel]
+    def __len__(self) -> int:
+        return len(self)
+    
+    
